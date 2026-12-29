@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Batallas de ajedrez</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<main>
+<div id="left">
+<header><h1>Batallas de ajedrez</h1><div class="seg"><button id="v3" aria-pressed="false" disabled>3D</button><button id="v2" aria-pressed="true">2D</button></div></header>
+<div id="stage"><canvas id="c2" aria-label="Tablero"></canvas><canvas id="c3" class="hide" aria-label="Tablero en 3D"></canvas></div><div id="msg" class="hide" role="status"></div>
+<div id="score"><div><b class="w" id="nw">0</b><span>claras</span></div><div><b id="mv">0</b><span id="turn">movimientos</span></div><div><b class="k" id="nb">0</b><span>oscuras</span></div></div>
+<div id="tools">
+<button id="reset" aria-label="Reiniciar batalla"><svg viewBox="0 0 24 24"><path d="M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+<button id="back" aria-label="Deshacer un movimiento"><svg viewBox="0 0 24 24"><path d="M18 5v14L8 12zM5 5h2v14H5z"/></svg></button>
+<button id="play">Iniciar</button>
+<button id="step" aria-label="Avanzar un movimiento"><svg viewBox="0 0 24 24"><path d="M6 5v14l10-7zM17 5h2v14h-2z"/></svg></button>
+<select id="speed" aria-label="Velocidad" style="width:104px"><option value="800">Lenta</option><option value="300" selected>Normal</option><option value="90">Rápida</option><option value="0">Turbo</option></select>
+</div><div id="pal" class="hide"></div></div>
+<div id="setup">
+<section><h2>Arma tu batalla</h2><p id="lim">Toca una casilla y escribe la cantidad con el teclado.</p><div id="armies"></div><button id="clear" style="margin-top:10px">Vaciar los dos bandos</button></section>
+<section><h2>O elige una batalla lista</h2><div class="scroll" id="presets"></div></section>
+<section><h2>Tablero</h2><div class="row"><div><label for="auto">Tamaño</label><select id="auto"><option value="1">Automático</option><option value="0">Yo lo elijo</option></select></div><div><label for="first">Empieza</label><select id="first"><option value="1">Claras</option><option value="-1">Oscuras</option></select></div>
+<div class="man"><label for="cols">Columnas (6 a 100)</label><input id="cols" type="number" inputmode="numeric" min="6" max="100"></div><div class="man"><label for="rows">Filas (6 a 100)</label><input id="rows" type="number" inputmode="numeric" min="6" max="100"></div></div><p id="note"></p></section>
+<section><h2>Reglas del peón</h2><div class="row"><div><label for="promo">Al llegar al final</label><select id="promo"><option value="queen">Se vuelve dama</option><option value="stop">Se queda ahí</option><option value="win">Gana de inmediato</option></select></div><div><label for="dbl">Primer paso</label><select id="dbl"><option value="0">Una casilla</option><option value="1">Una o dos</option></select></div></div></section>
+<section><h2>Acomodar piezas a mano</h2><button id="edit" aria-pressed="false" style="margin-top:10px">Editar tablero</button></section>
+<details><summary>Cómo se gana</summary><p>Un bando sin rey pierde cuando se queda sin piezas. Si tiene un solo rey, aplica jaque mate y ahogado, como en el ajedrez normal; si tiene varios, debe perder todos menos uno antes de que aplique.</p><p>Si un bando sin rey no puede mover, pasa su turno. Con reyes hay empate por triple repetición o tras 100 turnos sin capturas ni avances de peón; sin reyes la batalla sigue hasta que un bando desaparece, y solo se declara empate tras 300 turnos así. No incluye enroque ni captura al paso.</p><p>En el tablero: arrastra para girar o mover y pellizca para acercar.</p></details>
+</div></main>
+<script src="js/motor.js"></script>
+<script src="js/app.js"></script>
+</body></html>
